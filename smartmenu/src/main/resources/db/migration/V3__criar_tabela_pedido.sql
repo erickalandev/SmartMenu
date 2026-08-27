@@ -1,0 +1,4 @@
+CREATE TABLE pedido (
+    id VARCHAR(255) PRIMARY KEY,
+    status VARCHAR(20) NOT NULL
+);

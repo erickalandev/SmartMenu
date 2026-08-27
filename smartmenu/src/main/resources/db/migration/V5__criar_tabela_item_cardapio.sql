@@ -1,0 +1,6 @@
+CREATE TABLE item_cardapio (
+   id BIGINT AUTO_INCREMENT PRIMARY KEY,
+   nome VARCHAR(100) NOT NULL,
+   preco DECIMAL(10,2) NOT NULL,
+   disponivel BOOLEAN NOT NULL
+);
