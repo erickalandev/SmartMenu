@@ -1,0 +1,540 @@
+{
+  "info": {
+    "_postman_id": "15ec35c7-4d39-43aa-be9f-8e1cec804682",
+    "name": "smart-menu",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "13573353"
+  },
+  "item": [
+    {
+      "name": "Gerente",
+      "item": [
+        {
+          "name": "Criar Gerente",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nome\": \"gerente Fiap\",\r\n    \"email\": \"gerente.master@fiap.com.br\",\r\n    \"senha\": \"1234\",\r\n    \"perfil\": \"MASTER\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/autenticacao/criar",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "autenticacao",
+                "criar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Criar segundo Gerente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "email",
+                "value": "gerente.master@fiap.com.br",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nome\": \"gerente Fiap 2\",\r\n    \"email\": \"gerente2.master@fiap.com.br\",\r\n    \"senha\": \"1234\",\r\n    \"perfil\": \"MASTER\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/autenticacao/criar",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "autenticacao",
+                "criar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "autenticar Gerente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.globals.set(\"token\", pm.response.text());"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"gerente.master@fiap.com.br\",\r\n    \"senha\": \"1234\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/autenticacao/login",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "autenticacao",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cardapio",
+      "item": [
+        {
+          "name": "cadastrar item para o estoque do restaurante",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\r\n  {\r\n    \"nome\": \"carpaccio de salmão\",\r\n    \"preco\": 35.99\r\n  },\r\n  {\r\n    \"nome\": \"edamame ao sal grosso\",\r\n    \"preco\": 22.00\r\n  },\r\n  {\r\n    \"nome\": \"shimeji na manteiga\",\r\n    \"preco\": 38.50\r\n  },\r\n  {\r\n    \"nome\": \"gyoza de porco (6 un)\",\r\n    \"preco\": 28.00\r\n  },\r\n  {\r\n    \"nome\": \"harumaki de queijo (4 un)\",\r\n    \"preco\": 24.00\r\n  },\r\n  {\r\n    \"nome\": \"sunomono tradicional\",\r\n    \"preco\": 18.00\r\n  },\r\n  {\r\n    \"nome\": \"temaki salmão completo\",\r\n    \"preco\": 32.90\r\n  },\r\n  {\r\n    \"nome\": \"temaki atum spicy\",\r\n    \"preco\": 34.90\r\n  },\r\n  {\r\n    \"nome\": \"temaki ebi furai\",\r\n    \"preco\": 36.50\r\n  },\r\n  {\r\n    \"nome\": \"sashimi salmão (10 fatias)\",\r\n    \"preco\": 48.00\r\n  },\r\n  {\r\n    \"nome\": \"sashimi atum (10 fatias)\",\r\n    \"preco\": 52.00\r\n  },\r\n  {\r\n    \"nome\": \"sashimi peixe branco com limão siciliano (10 fatias)\",\r\n    \"preco\": 45.00\r\n  },\r\n  {\r\n    \"nome\": \"sashimi polvo (8 fatias)\",\r\n    \"preco\": 58.00\r\n  },\r\n  {\r\n    \"nome\": \"niguiri salmão maçaricado (4 un)\",\r\n    \"preco\": 26.00\r\n  },\r\n  {\r\n    \"nome\": \"niguiri atum com foie gras (2 un)\",\r\n    \"preco\": 38.00\r\n  },\r\n  {\r\n    \"nome\": \"niguiri barriga de salmão com azeite de trufas (4 un)\",\r\n    \"preco\": 34.00\r\n  },\r\n  {\r\n    \"nome\": \"niguiri ebi (camarão) (4 un)\",\r\n    \"preco\": 28.00\r\n  },\r\n  {\r\n    \"nome\": \"joe salmão com geleia de pimenta (4 un)\",\r\n    \"preco\": 32.00\r\n  },\r\n  {\r\n    \"nome\": \"joe salmão com ovo de codorna trufado (2 un)\",\r\n    \"preco\": 29.00\r\n  },\r\n  {\r\n    \"nome\": \"uramaki california (8 un)\",\r\n    \"preco\": 26.00\r\n  },\r\n  {\r\n    \"nome\": \"uramaki ebiten especial (8 un)\",\r\n    \"preco\": 42.00\r\n  },\r\n  {\r\n    \"nome\": \"hossomaki tekamaki (atum) (8 un)\",\r\n    \"preco\": 24.00\r\n  },\r\n  {\r\n    \"nome\": \"hossomaki shakemaki (salmão) (8 un)\",\r\n    \"preco\": 22.00\r\n  },\r\n  {\r\n    \"nome\": \"hot roll salmão com tarê (10 un)\",\r\n    \"preco\": 34.90\r\n  },\r\n  {\r\n    \"nome\": \"hot roll couve crispy (10 un)\",\r\n    \"preco\": 36.90\r\n  },\r\n  {\r\n    \"nome\": \"yakisoba de carne e legumes\",\r\n    \"preco\": 42.00\r\n  },\r\n  {\r\n    \"nome\": \"teppanyaki de salmão com legumes\",\r\n    \"preco\": 65.00\r\n  },\r\n  {\r\n    \"nome\": \"ramen tonkotsu\",\r\n    \"preco\": 48.00\r\n  },\r\n  {\r\n    \"nome\": \"mochi de chá verde (2 un)\",\r\n    \"preco\": 18.00\r\n  },\r\n  {\r\n    \"nome\": \"petit gâteau de chocolate com sorvete de gergelim\",\r\n    \"preco\": 26.00\r\n  }\r\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/cardapio/cadastrar",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "cardapio",
+                "cadastrar"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8080/api/v1/cardapio/cadastrar' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '[\r\n  {\r\n    \"nome\": \"carppatio de salmão\",\r\n    \"preco\": 35.99\r\n  }\r\n]'"
+          },
+          "response": []
+        },
+        {
+          "name": "consultar cardapio",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/cardapio/consultar",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "cardapio",
+                "consultar"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8080/api/v1/cardapio/consultar' \\\r\n  -H 'accept: */*'"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "comanda",
+      "item": [
+        {
+          "name": "abrir comanda",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/comanda/abrir?numeroMesa=2",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "comanda",
+                "abrir"
+              ],
+              "query": [
+                {
+                  "key": "numeroMesa",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fechar comanda",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "numeroMesa",
+                "value": "1",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/comanda/fechar?numeroMesa=1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "comanda",
+                "fechar"
+              ],
+              "query": [
+                {
+                  "key": "numeroMesa",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "faturamento",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/comanda/faturamento?dataInicio=2026-08-01&dataFim=2026-08-23",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "comanda",
+                "faturamento"
+              ],
+              "query": [
+                {
+                  "key": "dataInicio",
+                  "value": "2026-08-01"
+                },
+                {
+                  "key": "dataFim",
+                  "value": "2026-08-23",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Mesa",
+      "item": [
+        {
+          "name": "adicionar mesa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"numeroMesa\": [\r\n    1,2,3,4,5,6,7,8\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/mesas/cadastrar",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "mesas",
+                "cadastrar"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Pedido",
+      "item": [
+        {
+          "name": "criar pedido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"numeroMesa\": 2,\r\n    \"itens\": [\r\n        {\r\n            \"itemCardapioId\": 26,\r\n            \"nome\": \"yakisoba de carne e legumes\",\r\n            \"preco\": 42.00,\r\n            \"quantidade\": 2\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/pedido/criar",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "pedido",
+                "criar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "finalizar pedido",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/pedido/finalizar?pedidoId=91323d91-3124-4b3a-b17d-78b289ecad15",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "pedido",
+                "finalizar"
+              ],
+              "query": [
+                {
+                  "key": "pedidoId",
+                  "value": "91323d91-3124-4b3a-b17d-78b289ecad15"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "entregar pedido",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{url}}/pedido/entregar?pedidoId=91323d91-3124-4b3a-b17d-78b289ecad15",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "pedido",
+                "entregar"
+              ],
+              "query": [
+                {
+                  "key": "pedidoId",
+                  "value": "91323d91-3124-4b3a-b17d-78b289ecad15"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Restaurante",
+      "item": [
+        {
+          "name": "consultar-mesas",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/restaurante/consultar-mesas?status=DISPONIVEL",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "restaurante",
+                "consultar-mesas"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "DISPONIVEL",
+                  "description": "DISPONIVEL ou OCUPADA"
+                }
+              ]
+            },
+            "description": "parametros \r\nstatus=DISPONIVEL\r\nstatus=OCUPADA"
+          },
+          "response": []
+        },
+        {
+          "name": "consultar-pedidos-em-aberto",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/restaurante/consultar-pedidos?numeroMesa=2",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "restaurante",
+                "consultar-pedidos"
+              ],
+              "query": [
+                {
+                  "key": "numeroMesa",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
